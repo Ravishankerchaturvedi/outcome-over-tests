@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3 — 2026-12-02
+
+`proof-check --json` emits one machine-readable result for CI and AI agents while preserving the existing exit codes.
+
 ## 0.1.2 — 2026-11-25
 
 `proof-check --snippet` prints a paste-ready rule for a repo's `AGENTS.md` or `CLAUDE.md` that makes a coding

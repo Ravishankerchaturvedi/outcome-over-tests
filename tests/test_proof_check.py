@@ -26,6 +26,24 @@ def test_bad_fails():
     assert r.returncode == 1, (r.returncode, r.stdout, r.stderr)
 
 
+def test_json_output_is_machine_readable_for_pass_and_fail():
+    passed = run("--json", str(GOOD))
+    assert passed.returncode == 0
+    assert passed.stderr == ""
+    assert json.loads(passed.stdout) == {
+        "ok": True,
+        "result": {"status": "PASS", "proof_dir": str(GOOD)},
+    }
+
+    failed = run("--json", str(BAD))
+    assert failed.returncode == 1
+    assert failed.stderr == ""
+    payload = json.loads(failed.stdout)
+    assert payload["ok"] is False
+    assert payload["error"]["code"] == "PROOF_CHECK_FAILED"
+    assert "artifact missing or empty: output.txt" in payload["error"]["reasons"]
+
+
 def test_missing_proof_fails(tmp_path):
     d = tmp_path / "p"
     d.mkdir()

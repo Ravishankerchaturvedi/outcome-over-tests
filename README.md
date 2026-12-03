@@ -30,9 +30,10 @@ pip install -e .[test]
 ```bash
 proof-check examples/good_proof
 proof-check examples/bad_proof
+proof-check --json examples/good_proof
 ```
 
-Real output of the quickstart above (run on 2026-11-20):
+Real output of the quickstart above (run on 2026-12-02):
 
 ```
 $ proof-check examples/good_proof
@@ -42,13 +43,19 @@ Done means item has no matching evidence section: The report file exists and is 
 Done means item has no matching evidence section: The summary contains the expected greeting.
 artifact missing or empty: output.txt
 proof only reports test counts with no real output
+$ proof-check --json examples/good_proof
+{"ok": true, "result": {"status": "PASS", "proof_dir": "examples/good_proof"}}
 ```
 
-The first prints PASS; the second prints FAIL with reasons.
+The first prints PASS; the second prints FAIL with reasons. The JSON form prints one object on stdout and keeps the
+same exit code, so CI and AI agents can inspect `ok`, `result`, or `error.reasons` without parsing prose.
 
 ## How it works
 
 `proof-check` validates a proof folder: `proof.md` must exist and be non-empty; each "Done means" item in the order must have a matching evidence section in `proof.md`; each listed artifact must exist, be non-empty, and be newer than the order (an artifact older than the order is stale proof); and a proof that only reports test counts, with no real output, fails. See [PLAYBOOK.md](PLAYBOOK.md) for the full method.
+
+Pass `--json` for a single machine-readable result: successful checks return `{"ok": true, "result": {"status":
+"PASS", ...}}`; failures return `{"ok": false, "error": {"code": "PROOF_CHECK_FAILED", "reasons": [...]}}`.
 
 ## Configuration
 
@@ -62,7 +69,8 @@ Make `proof-check` the last step of an agent's task, so "done" is checked rather
 run_agent_task order.md && proof-check work/proof_folder || echo "not done: see reasons above"
 ```
 
-- Exit code `0` = PASS; non-zero = FAIL, with one reason per line.
+- Exit code `0` = PASS; non-zero = FAIL, with one reason per line. Add `--json` when the caller needs structured
+  output; failures put every reason in `error.reasons` and retain the non-zero exit code.
 - Write "Done means" in the order as observable outcomes ("the report file exists and lists 30 rows"), never
   "tests pass".
 - The repo ships a `SKILL.md`, so coding agents that read skills (for example Claude Code) can apply the method to
