@@ -138,7 +138,24 @@ def test_stale_artifact_older_than_order_fails(tmp_path):
     os.utime(out, (past, past))
     r = run(str(d))
     assert r.returncode == 1
-    assert "artifact older than order: out.txt" in (r.stdout + r.stderr)
+    assert "artifact not newer than order: out.txt" in (r.stdout + r.stderr)
+
+
+def test_artifact_with_same_mtime_as_order_fails(tmp_path):
+    d = tmp_path / "p"
+    d.mkdir()
+    order = d / "order.md"
+    out = d / "out.txt"
+    order.write_text("# O\n\n## Done means\n- x exists\n\n## Artifacts\n- out.txt\n",
+                     encoding="utf-8")
+    out.write_text("same timestamp", encoding="utf-8")
+    (d / "proof.md").write_text("# P\n\n## Evidence: x exists\nreal output here\n\n## Artifacts\n- out.txt\n",
+                                encoding="utf-8")
+    timestamp = order.stat().st_mtime
+    os.utime(out, (timestamp, timestamp))
+    r = run(str(d))
+    assert r.returncode == 1
+    assert "artifact not newer than order: out.txt" in (r.stdout + r.stderr)
 
 
 def test_fresh_artifact_newer_than_order_passes(tmp_path):

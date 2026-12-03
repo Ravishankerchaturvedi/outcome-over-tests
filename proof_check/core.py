@@ -255,8 +255,8 @@ def check_proof(proof_dir, order_path=None):
                     newest = max(mtimes)
                 else:
                     newest = art_path.stat().st_mtime
-                if newest < order_mtime:
-                    reasons.append("artifact older than order: %s" % art)
+                if newest <= order_mtime:
+                    reasons.append("artifact not newer than order: %s" % art)
             except OSError:
                 pass
 

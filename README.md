@@ -33,7 +33,7 @@ proof-check examples/bad_proof
 proof-check --json examples/good_proof
 ```
 
-Real output of the quickstart above (run on 2026-12-02):
+Real output of the quickstart above (run on 2026-12-03):
 
 ```
 $ proof-check examples/good_proof
@@ -42,6 +42,7 @@ $ proof-check examples/bad_proof
 Done means item has no matching evidence section: The report file exists and is non-empty.
 Done means item has no matching evidence section: The summary contains the expected greeting.
 artifact missing or empty: output.txt
+artifact not newer than order: output.txt
 proof only reports test counts with no real output
 $ proof-check --json examples/good_proof
 {"ok": true, "result": {"status": "PASS", "proof_dir": "examples/good_proof"}}
@@ -52,7 +53,7 @@ same exit code, so CI and AI agents can inspect `ok`, `result`, or `error.reason
 
 ## How it works
 
-`proof-check` validates a proof folder: `proof.md` must exist and be non-empty; each "Done means" item in the order must have a matching evidence section in `proof.md`; each listed artifact must exist, be non-empty, and be newer than the order (an artifact older than the order is stale proof); and a proof that only reports test counts, with no real output, fails. See [PLAYBOOK.md](PLAYBOOK.md) for the full method.
+`proof-check` validates a proof folder: `proof.md` must exist and be non-empty; each "Done means" item in the order must have a matching evidence section in `proof.md`; each listed artifact must exist, be non-empty, and be newer than the order (an artifact with the same or an older modification time is stale proof); and a proof that only reports test counts, with no real output, fails. See [PLAYBOOK.md](PLAYBOOK.md) for the full method.
 
 Pass `--json` for a single machine-readable result: successful checks return `{"ok": true, "result": {"status":
 "PASS", ...}}`; failures return `{"ok": false, "error": {"code": "PROOF_CHECK_FAILED", "reasons": [...]}}`.

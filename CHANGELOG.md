@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4 — 2026-12-03
+
+Artifact freshness is now strict: an artifact must have a modification time later than its order, so same-timestamp proof is rejected as stale.
+
 ## 0.1.3 — 2026-12-02
 
 `proof-check --json` emits one machine-readable result for CI and AI agents while preserving the existing exit codes.
