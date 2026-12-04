@@ -33,7 +33,7 @@ proof-check examples/bad_proof
 proof-check --json examples/good_proof
 ```
 
-Real output of the quickstart above (run on 2026-12-03):
+Real output of the quickstart above (run on 2026-12-04):
 
 ```
 $ proof-check examples/good_proof
@@ -50,6 +50,13 @@ $ proof-check --json examples/good_proof
 
 The first prints PASS; the second prints FAIL with reasons. The JSON form prints one object on stdout and keeps the
 same exit code, so CI and AI agents can inspect `ok`, `result`, or `error.reasons` without parsing prose.
+
+## Incident write-ups
+
+The [playbook](PLAYBOOK.md) includes names-removed write-ups of five recurring
+failures—retired model names, uncovered changes, missing videos, unsourced
+numbers, and off-target leads. Every write-up pairs the failure with the
+artifact and evidence that `proof-check` or a human would need to catch it.
 
 ## How it works
 
@@ -84,7 +91,7 @@ To make every coding agent on a repo follow the method, paste the built-in rule 
 proof-check --snippet
 ```
 
-Real output (run on 2026-11-25):
+Real output (run on 2026-12-04):
 
 ```
 $ proof-check --snippet

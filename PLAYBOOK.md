@@ -19,6 +19,65 @@ things.
 
 In each case the tests were green and the outcome was not.
 
+## Incident write-ups and the proof that would have caught them
+
+The identifying details are removed; the failure patterns and the evidence are
+kept because they are reusable.
+
+### Retired model names survived a green test suite
+
+An assistant updated every suggestion in a configuration file to names that
+had already been retired by the provider. The unit tests checked formatting and
+counted generated suggestions, but never made a real provider request.
+
+Proof that would have caught it: run the documented command against the
+configured provider, save the response, and check that every returned model
+name is accepted by the provider. A proof section containing only `71 passed`
+would fail the gate; the provider response is the required artifact.
+
+### A large change had no outcome coverage
+
+A change added many lines and the full suite stayed green, but no test covered
+the new path and no real result was produced. The green suite measured the old
+surface area rather than the requested outcome.
+
+Proof that would have caught it: list the changed behavior in `Done means`,
+run the smallest real input through it, and attach the produced result. The
+artifact must be non-empty and newer than the order, so a historical fixture
+cannot stand in for the run.
+
+### A claimed video had no file behind it
+
+An agent reported that a batch of videos existed after a successful command,
+but the export directory contained no playable files. The command exit code was
+treated as the outcome.
+
+Proof that would have caught it: make `videos/*.mp4` an artifact, list the
+directory after the run, and inspect at least one file's duration and readable
+frames. `proof-check` catches a missing or empty artifact; a human still checks
+that the media is usable.
+
+### Unsourced numbers reached drafted posts
+
+A content workflow filled a post with plausible numbers that were not present
+in the source material. Template rendering passed, so the unsupported claims
+were not noticed.
+
+Proof that would have caught it: include the source extract and rendered post
+as artifacts, then record the exact source line for every number in `proof.md`.
+The evidence headings make an unaddressed claim visible before publication.
+
+### A lead list passed its own gate but missed the audience
+
+A lead list met row-count and formatting checks while containing chains,
+invalid phone values, and businesses outside the intended audience. The checks
+verified shape, not suitability.
+
+Proof that would have caught it: write the audience rule into `Done means`,
+attach the final CSV, and record sample-by-sample checks for business type,
+location, and contact validity. A human review remains necessary for borderline
+cases, but the proof makes the missing checks explicit.
+
 ## Method
 
 1. Every order states "Done means" in the owner's terms: observable outcomes, not

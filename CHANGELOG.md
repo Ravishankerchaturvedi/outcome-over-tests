@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.5 — 2026-12-04
+
+Added names-removed incident write-ups to the playbook, each paired with the
+observable proof that would have exposed the failure.
+
 ## 0.1.4 — 2026-12-03
 
 Artifact freshness is now strict: an artifact must have a modification time later than its order, so same-timestamp proof is rejected as stale.

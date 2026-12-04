@@ -200,3 +200,10 @@ def test_snippet_instructions_produce_a_passing_proof(tmp_path):
 def test_no_args_is_a_usage_error():
     r = run()
     assert r.returncode == 2
+
+
+def test_playbook_incident_writeups_keep_proof_guidance():
+    text = (ROOT / "PLAYBOOK.md").read_text(encoding="utf-8")
+    assert "## Incident write-ups and the proof that would have caught them" in text
+    assert text.count("### ") >= 5
+    assert text.count("Proof that would have caught it:") >= 5
